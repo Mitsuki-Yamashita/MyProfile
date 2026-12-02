@@ -1,4 +1,4 @@
-﻿// MediaPipeのジェスチャー認識機能と、推論に必要なWebAssemblyファイルを読み込む。
+// MediaPipeのジェスチャー認識機能と、推論に必要なWebAssemblyファイルを読み込む。
 import {
   GestureRecognizer,
   FilesetResolver
@@ -12,6 +12,12 @@ const status = document.querySelector("#status");
 const startButton = document.querySelector("#start");
 const stopButton = document.querySelector("#stop");
 const hands = ["グー", "チョキ", "パー"];
+// じゃんけんの手と表示用の絵文字を対応させる。
+const handEmojis = {
+  "グー": "✊",
+  "チョキ": "✌️",
+  "パー": "✋"
+};
 
 
 // 認識器、カメラ映像、処理中状態、およびフレーム更新に使う値を保持する。
@@ -258,8 +264,9 @@ function updatePlayer(gesture) {
 
   }
 
-  document.querySelector("#playerHand").textContent =
-    player || "未認識";
+  document.querySelector("#playerHand").textContent = player
+    ? `${handEmojis[player]} ${player}`
+    : "未認識";
 
 }
 
@@ -320,7 +327,7 @@ function playGame() {
 
   // コンピューターの手を表示する
   document.querySelector("#computerHand").textContent =
-    computer;
+    `${handEmojis[computer]} ${computer}`;
 
   // 勝敗を表示する
   document.querySelector("#battleResult").textContent =
