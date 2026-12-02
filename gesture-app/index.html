@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
@@ -7,35 +7,52 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>AIじゃんけんゲーム</h1>
-    <p>カメラで手を認識するか、PC用テストボタンで選んで対戦します。</p>
-    <section>
-      <video id="camera" autoplay playsinline muted></video>
-      <h2 id="result">未認識</h2>
-      <p id="score" aria-live="polite"></p>
-      <p id="status" aria-live="polite">カメラ停止中</p>
-      <button id="start">カメラ起動</button>
-      <button id="stop" disabled>カメラ停止</button>
-    </section>
+  <main class="app-shell">
+    <header class="app-header">
+      <p class="eyebrow">HAND GESTURE BATTLE</p>
+      <h1>AIじゃんけん</h1>
+      <p>カメラに手を見せて、コンピューターと勝負！</p>
+    </header>
+
     <section id="game">
-      <h2>対戦</h2>
       <div class="battle">
-        <div><h3>PLAYER</h3><p id="playerHand">未選択</p></div>
-        <div><h3>COMPUTER</h3><p id="computerHand">未選択</p></div>
+        <div class="hand-card player-card">
+          <h2>あなた</h2>
+          <p id="playerHand">未選択</p>
+        </div>
+        <div class="versus" aria-hidden="true">VS</div>
+        <div class="hand-card computer-card">
+          <h2>コンピューター</h2>
+          <p id="computerHand">未選択</p>
+        </div>
       </div>
-      <button id="battleButton">じゃんけんポン！</button>
-      <h2 id="battleResult" aria-live="polite">対戦待ち</h2>
-      <div class="scores">
-        <p>勝ち <span id="winCount">0</span></p>
-        <p>負け <span id="loseCount">0</span></p>
-        <p>あいこ <span id="drawCount">0</span></p>
+      <h2 id="battleResult" aria-live="polite">手を出してね！</h2>
+      <button id="battleButton" class="battle-button">じゃんけんポン！</button>
+      <div class="scores" aria-label="対戦成績">
+        <div class="score-card win-card"><span>勝ち</span><strong id="winCount">0</strong></div>
+        <div class="score-card lose-card"><span>負け</span><strong id="loseCount">0</strong></div>
+        <div class="score-card draw-card"><span>あいこ</span><strong id="drawCount">0</strong></div>
       </div>
-      <button id="resetScore">スコアリセット</button>
+      <button id="resetScore" class="reset-button">スコアをリセット</button>
     </section>
+
+    <section class="camera-panel" aria-label="カメラ認識">
+      <div class="camera-heading">
+        <h2>カメラ認識</h2>
+        <p id="status" aria-live="polite">カメラ停止中</p>
+      </div>
+      <video id="camera" autoplay playsinline muted></video>
+      <h3 id="result">未認識</h3>
+      <p id="score" aria-live="polite"></p>
+      <div class="camera-controls">
+        <button id="start">カメラを起動</button>
+        <button id="stop" disabled>カメラを停止</button>
+      </div>
+    </section>
+
     <section id="testMode">
-      <h2>PC用テストモード</h2>
-      <p>カメラ停止中に手を選んでください。</p>
+      <h2>PC用テスト</h2>
+      <p>カメラなしで動作を試せます。</p>
       <button id="testRock">✊ グー</button>
       <button id="testScissors">✌️ チョキ</button>
       <button id="testPaper">✋ パー</button>
