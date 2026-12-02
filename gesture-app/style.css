@@ -1,0 +1,19 @@
+﻿/* ページ全体の基本デザイン */
+body { margin: 0; padding: 24px 16px; color: #1f2937; background: #f0f4f8; font-family: sans-serif; text-align: center; }
+main { width: min(100%, 720px); margin: auto; }
+/* カメラ映像を中央に表示し、鏡のように左右反転 */
+video { display: block; width: min(100%, 480px); margin: 20px auto; border-radius: 12px; background: #222; transform: scaleX(-1); }
+/* 認識結果を目立たせる */
+#result { margin: 12px auto; padding: 8px 16px; border-radius: 10px; font-size: 36px; }
+#score { min-height: 1.5em; color: #4b5563; white-space: pre-line; }
+/* ゲームとテストの領域をカード表示 */
+#game, #testMode { margin: 24px 0; padding: 20px; border-radius: 16px; background: white; box-shadow: 0 3px 12px #1f29371a; }
+/* プレイヤー、コンピューター、スコアを横並びにする */
+.battle, .scores { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+.battle > div { flex: 1 1 140px; padding: 12px; border-radius: 12px; background: #f8fafc; }
+.battle p { min-height: 1.5em; font-size: 24px; font-weight: bold; }
+.scores p { margin: 8px; font-size: 18px; }
+button { margin: 5px; padding: 12px 18px; border: 0; border-radius: 10px; color: #1f2937; background: #e2e8f0; font-size: 16px; cursor: pointer; }
+button:hover:not(:disabled) { filter: brightness(.95); }
+button:disabled { cursor: not-allowed; opacity: .55; }
+@media (max-width: 480px) { body { padding: 16px 10px; } #game, #testMode { padding: 14px 10px; } }

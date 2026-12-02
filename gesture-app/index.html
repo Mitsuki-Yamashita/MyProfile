@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIじゃんけんゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>AIじゃんけんゲーム</h1>
+    <p>カメラで手を認識するか、PC用テストボタンで選んで対戦します。</p>
+    <section>
+      <video id="camera" autoplay playsinline muted></video>
+      <h2 id="result">未認識</h2>
+      <p id="score" aria-live="polite"></p>
+      <p id="status" aria-live="polite">カメラ停止中</p>
+      <button id="start">カメラ起動</button>
+      <button id="stop" disabled>カメラ停止</button>
+    </section>
+    <section id="game">
+      <h2>対戦</h2>
+      <div class="battle">
+        <div><h3>PLAYER</h3><p id="playerHand">未選択</p></div>
+        <div><h3>COMPUTER</h3><p id="computerHand">未選択</p></div>
+      </div>
+      <button id="battleButton">じゃんけんポン！</button>
+      <h2 id="battleResult" aria-live="polite">対戦待ち</h2>
+      <div class="scores">
+        <p>勝ち <span id="winCount">0</span></p>
+        <p>負け <span id="loseCount">0</span></p>
+        <p>あいこ <span id="drawCount">0</span></p>
+      </div>
+      <button id="resetScore">スコアリセット</button>
+    </section>
+    <section id="testMode">
+      <h2>PC用テストモード</h2>
+      <p>カメラ停止中に手を選んでください。</p>
+      <button id="testRock">✊ グー</button>
+      <button id="testScissors">✌️ チョキ</button>
+      <button id="testPaper">✋ パー</button>
+    </section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
