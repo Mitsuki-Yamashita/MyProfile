@@ -1,19 +1,80 @@
-﻿/* ページ全体の基本デザイン */
-body { margin: 0; padding: 24px 16px; color: #1f2937; background: #f0f4f8; font-family: sans-serif; text-align: center; }
-main { width: min(100%, 720px); margin: auto; }
-/* カメラ映像を中央に表示し、鏡のように左右反転 */
-video { display: block; width: min(100%, 480px); margin: 20px auto; border-radius: 12px; background: #222; transform: scaleX(-1); }
-/* 認識結果を目立たせる */
-#result { margin: 12px auto; padding: 8px 16px; border-radius: 10px; font-size: 36px; }
-#score { min-height: 1.5em; color: #4b5563; white-space: pre-line; }
-/* ゲームとテストの領域をカード表示 */
-#game, #testMode { margin: 24px 0; padding: 20px; border-radius: 16px; background: white; box-shadow: 0 3px 12px #1f29371a; }
-/* プレイヤー、コンピューター、スコアを横並びにする */
-.battle, .scores { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
-.battle > div { flex: 1 1 140px; padding: 12px; border-radius: 12px; background: #f8fafc; }
-.battle p { min-height: 1.5em; font-size: 24px; font-weight: bold; }
-.scores p { margin: 8px; font-size: 18px; }
-button { margin: 5px; padding: 12px 18px; border: 0; border-radius: 10px; color: #1f2937; background: #e2e8f0; font-size: 16px; cursor: pointer; }
-button:hover:not(:disabled) { filter: brightness(.95); }
-button:disabled { cursor: not-allowed; opacity: .55; }
-@media (max-width: 480px) { body { padding: 16px 10px; } #game, #testMode { padding: 14px 10px; } }
+/* ページ全体に淡い青緑の背景を敷く */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 16px;
+  color: #18334a;
+  background: linear-gradient(145deg, #e8f7f4, #edf1ff 58%, #f8f2ff);
+  font-family: "Trebuchet MS", "Yu Gothic", sans-serif;
+  text-align: center;
+}
+
+/* ゲーム画面をスマホ幅のカードにまとめる */
+.app-shell {
+  width: min(100%, 500px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #d7e5ed;
+  border-radius: 26px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px #294d6524;
+}
+.app-header {
+  padding: 24px 18px 26px;
+  color: #fff;
+  background: linear-gradient(120deg, #145b78, #294a9b);
+}
+.app-header .eyebrow { margin: 0 0 7px; color: #bdece8; font-size: 11px; font-weight: bold; letter-spacing: .18em; }
+.app-header h1 { margin: 0; font-size: clamp(26px, 7vw, 34px); }
+.app-header > p:last-child { margin: 8px 0 0; color: #e3f0ff; font-size: 14px; }
+
+/* 2人の手を色違いのカードで並べる */
+#game { padding: 18px 20px 20px; }
+.battle { display: grid; grid-template-columns: 1fr 32px 1fr; align-items: center; gap: 8px; }
+.hand-card { min-width: 0; padding: 13px 8px 10px; border: 1px solid #d9e7ee; border-radius: 17px; }
+.player-card { background: #effaf2; border-color: #cbead1; }
+.computer-card { background: #f0f4ff; border-color: #d0dcfb; }
+.hand-card h2 { margin: 0; color: #31536a; font-size: 12px; letter-spacing: .05em; }
+.hand-card p { display: flex; min-height: 72px; margin: 6px 0 0; align-items: center; justify-content: center; font-size: clamp(21px, 6vw, 28px); font-weight: 800; }
+.versus { color: #8aa0af; font-size: 11px; font-weight: 900; }
+
+/* 結果はひと目で分かる帯に表示する */
+#battleResult { margin: 16px 0 10px; padding: 10px 12px; border-radius: 13px; color: #176c5c; background: #e8f8ef; font-size: 18px; }
+.battle-button { width: 100%; padding: 13px 18px; color: white; background: linear-gradient(100deg, #087c9b, #3563c9); font-size: 17px; font-weight: 800; box-shadow: 0 5px 12px #2866a332; }
+
+/* 勝ち・負け・あいこを3つの小さなカードで表示する */
+.scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 15px 0 10px; }
+.score-card { display: grid; gap: 2px; padding: 8px; border-radius: 12px; }
+.score-card span { font-size: 12px; font-weight: bold; }
+.score-card strong { font-size: 24px; }
+.win-card { color: #267546; background: #e9f8ed; }
+.lose-card { color: #a04454; background: #fff0f1; }
+.draw-card { color: #80621b; background: #fff8df; }
+.reset-button { padding: 8px 14px; color: #526674; background: #edf1f4; font-size: 13px; }
+
+/* カメラ操作をゲームの下に配置する */
+.camera-panel { margin: 0 20px 18px; padding: 15px; border-radius: 17px; background: #f5f8fa; }
+.camera-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.camera-heading h2 { margin: 0; font-size: 15px; }
+#status { margin: 0; color: #718392; font-size: 11px; }
+video { display: block; width: min(100%, 360px); margin: 12px auto 0; border-radius: 12px; background: #192b38; transform: scaleX(-1); }
+#result { display: inline-block; margin: 10px auto 0; padding: 5px 12px; border-radius: 9px; font-size: 20px; }
+#score { min-height: 1.4em; margin: 4px 0; color: #586c79; font-size: 12px; white-space: pre-line; }
+.camera-controls { display: flex; justify-content: center; gap: 8px; }
+
+/* PCテストボタンは補助エリアとして見せる */
+#testMode { padding: 14px 16px 18px; border-top: 1px solid #e8eef2; background: #fbfcfd; }
+#testMode h2 { margin: 0; font-size: 14px; }
+#testMode p { margin: 5px 0 8px; color: #738391; font-size: 12px; }
+button { margin: 4px; padding: 10px 13px; border: 0; border-radius: 10px; color: #244459; background: #e7eef3; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+button:hover:not(:disabled) { filter: brightness(.96); transform: translateY(-1px); }
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+@media (max-width: 420px) {
+  body { padding: 12px 8px; }
+  .app-shell { border-radius: 21px; }
+  .app-header { padding: 20px 14px 22px; }
+  #game { padding: 15px 12px 17px; }
+  .camera-panel { margin: 0 12px 14px; }
+}
