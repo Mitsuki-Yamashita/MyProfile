@@ -45,6 +45,10 @@
 
     const wallThickness = 80;
     const makeBounds = (w, h) => [
+      // 上端にも見えない壁を置き、図形が画面外へ抜けないようにする
+      Bodies.rectangle(w / 2, -wallThickness / 2, w + wallThickness * 2, wallThickness, {
+        isStatic: true, render: { visible: false }
+      }),
       Bodies.rectangle(w / 2, h + wallThickness / 2 - 20, w + wallThickness * 2, wallThickness, {
         isStatic: true, render: { fillStyle: '#3f3f46' }
       }),
