@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ball Drop</title>
+  <style>
+    body { background: #eaf4ff; color: #20324a;
+      font-family: sans-serif; text-align: center; }
+    canvas { max-width: 100%; height: auto; }
+    button { padding: 12px 18px; margin: 5px; cursor: pointer; border: 0; border-radius: 8px; background: #72c9f5; color: #16324a; font-weight: bold; }
+    button:hover { background: #4bb7ec; }
+    #status { color: #a65d00; font-weight: bold; font-size: 1.2rem; }
+    #message { min-height: 1.5em; color: #536b89; }
+  </style>
+</head>
+<body>
+  <h1>ボールドロップゲーム</h1>
+  <p id="status">100点を目指せ！</p>
+  <p id="high-score">ハイスコア: 0</p>
+  <label>落とす位置
+    <input id="position" type="range" min="90" max="540" value="300">
+  </label>
+  <button id="drop">ボールを落とす</button>
+  <button id="reset">リセット</button>
+  <p id="message"></p>
+  <div id="stage"></div>
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
